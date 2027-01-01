@@ -6,7 +6,7 @@ RUN pnpm install --frozen-lockfile
 COPY . .
 RUN pnpm exec ng build --configuration production
 
-FROM nginx:1.31-alpine@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2 AS final
+FROM nginx:1.31-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8 AS final
 # Patch every runtime package without changing the pinned base or disabling image scans.
 RUN apk upgrade --no-cache
 COPY --from=build /app/dist/WebApp/browser /usr/share/nginx/html
